@@ -23,6 +23,21 @@
 - [Clockfall: Chess Clock](https://scottzhu.com/clockfall-site/) (in App Review): Chess clock with 15 time controls, Fischer increment, Bronstein and simple delay, plus a board game timer. iPhone and iPad (iOS 26+). Free + Pro $2.99.
 - [Ditline: Morse Code](https://scottzhu.com/ditline-site/) (in App Review): Learn Morse code with the Koch method, send with a straight key or paddles, and decode Morse from the mic. iPhone and iPad (iOS 26+). Free + Pro $2.99.
 
+## Services for clients
+
+Doophe Inc. builds, launches and grows apps and websites for businesses and founders. Fixed price after a free 30-minute call; clients own the code and accounts.
+
+- App Store launch: You have an app, or most of one. We get it through review and in front of the right searches. Store listing, keywords and screenshots, in up to 8 languages; App Privacy answers, age rating and review notes; Submission, plus fixes if App Review pushes back; Search rank tracking for your main terms.
+- App design and build: From an idea to a shipped first version, built natively for Apple platforms or with Flutter for iPhone and Android. iPhone, iPad, Mac and Apple Watch; Android via Flutter; In-app purchases, subscriptions and paywalls; Privacy-first analytics so you can see what users do; Automated tests on every build, TestFlight each week.
+- Website and search: A fast landing site that ranks in Google and Bing and gets quoted by AI assistants. Landing page, support and privacy pages; Search setup: sitemaps, structured data, Search Console, Bing; A free in-browser tool that earns links; Pages in the languages your users speak.
+- Care and growth: Keep the app current and keep improving it after launch. Updates for each new iOS, Xcode and Flutter release; Crash, review and rating monitoring; Monthly numbers: downloads, funnel and revenue; Small experiments on the store page and paywall.
+
+## Case studies
+
+- [Luxmark: a light meter, from idea to the App Store in three days](https://doophe.com/work/luxmark.html): A camera-based light meter for film photographers, researched, built, tested and launched in three days with a listing in 8 languages, then updated 8 times in its first five weeks.
+- [DMV Test Practice: one codebase on iPhone and Android, rated 4.8](https://doophe.com/work/dmv-test-practice.html): A permit-test practice app for all 50 U.S. states, built once in Flutter and shipped to both stores, rated 4.8 by 371 App Store users.
+- [Collodion: finding a winnable niche and ranking #2 in it](https://doophe.com/work/collodion.html): A paid tintype camera picked from App Store chart research, launched in 8 languages, now #2 in U.S. App Store search for “tintype camera”.
+
 ## Company
 
 - Website: https://doophe.com/

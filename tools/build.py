@@ -9,6 +9,8 @@ import html, json, os, re, sys
 
 sys.path.insert(0, os.path.expanduser("~/.claude/app-autopilot/tools"))
 import apps_facts as F  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import services as S  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -63,6 +65,11 @@ ICON = {  # inline SVG icons, 24px stroke
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "apple": '<path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8ZM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z" fill="currentColor" stroke="none"/>',
     "play": '<path d="M5 3.5v17l14-8.5-14-8.5Z" fill="currentColor" stroke="none"/>',
+    "rocket": '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+    "phone": '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    "care": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
 }
 
 
@@ -105,6 +112,7 @@ faq = [
     ("How do I contact Doophe Inc.?",
      "Email Doophe Inc. at admin@doophe.com for business, partnership or press questions. For help with a specific app, use the support link on that app's page."),
 ]
+faq += S.SERVICE_FAQ
 
 ld = {
     "@context": "https://schema.org",
@@ -113,7 +121,10 @@ ld = {
          "url": "https://doophe.com/", "logo": "https://doophe.com/assets/logo.png", "email": "admin@doophe.com",
          "description": "Independent software company that builds small, focused apps for Mac, iPhone, iPad, Apple Watch and Android.",
          "founder": {"@type": "Person", "name": "Scott Zhu", "url": "https://scottzhu.com/"},
-         "sameAs": ["https://apps.apple.com/us/developer/doophe-inc/id1762911381", "https://claulog.com/", "https://dmv.zone/"]},
+         "sameAs": ["https://apps.apple.com/us/developer/doophe-inc/id1762911381", "https://claulog.com/", "https://dmv.zone/"],
+         "knowsAbout": ["iOS app development", "macOS app development", "Flutter", "App Store Optimization", "SEO"],
+         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": sv["title"], "description": sv["lead"],
+                         "provider": {"@id": "https://doophe.com/#org"}, "areaServed": "Worldwide"}} for sv in S.SERVICES]},
         {"@type": "WebSite", "@id": "https://doophe.com/#site", "url": "https://doophe.com/", "name": "Doophe Inc.",
          "publisher": {"@id": "https://doophe.com/#org"}},
         {"@type": "ItemList", "name": "Apps by Doophe Inc. and its founder", "itemListElement": [
@@ -136,20 +147,46 @@ cards = "\n".join(card(a) for a in ALL)
 faq_html = "\n".join(f'      <details><summary>{E(q)}</summary><p>{E(t)}</p></details>' for q, t in faq)
 foot_apps = "".join(f'<li><a href="{E(a["site"])}">{E(a["short"])}</a></li>' for a in ALL)
 
-page = f'''<!doctype html>
+NAV = f'''<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Doophe home">{LOGO}<span>Doophe</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#services">Services</a><a href="/#work">Work</a><a href="/#products">Products</a><a href="/#apps">Apps</a><a href="/#about">Company</a>
+    </nav>
+    <a class="btn sm" href="/#contact">Start a project</a>
+  </div>
+</header>'''
+
+foot_work = "".join(f'<li><a href="/work/{c["slug"]}.html">{E(c["app"].split(":")[0])}</a></li>' for c in S.CASES)
+FOOT = f'''<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="fcol brandcol"><a class="brand" href="/">{LOGO}<span>Doophe</span></a><p>Small, focused apps for Mac, iPhone and Android, and the team to build yours.</p></div>
+    <div class="fcol"><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#about">About</a></li><li><a href="/#approach">Approach</a></li><li><a href="/#contact">Contact</a></li><li><a href="https://scottzhu.com/">Founder</a></li></ul></div>
+    <div class="fcol"><h4>Case studies</h4><ul>{foot_work}</ul></div>
+    <div class="fcol wide"><h4>Apps</h4><ul class="cols">{foot_apps}</ul></div>
+    <div class="fcol"><h4>Legal</h4><ul><li><a href="https://claulog.com/privacy/">Claulog privacy</a></li><li><a href="https://dmv.zone/privacy.html">DMV Test privacy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+  </div>
+  <div class="wrap legal">© 2026 Doophe Inc. All rights reserved. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</div>
+</footer>
+<script>
+{open(os.path.join(ROOT, "assets", "site.js"), encoding="utf-8").read()}</script>'''
+
+
+def head(title, desc, url, ld_obj, og_title=None):
+    return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doophe Inc. — Small, focused apps for Mac, iPhone and Android</title>
-<meta name="description" content="Doophe Inc. builds small, focused apps: Claulog for Claude Code, DMV Test Practice, and {len(LIVE) - 2} more iPhone apps for music, photo and everyday measuring.">
-<link rel="canonical" href="https://doophe.com/">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
 <meta name="theme-color" content="#070b1a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doophe Inc.">
-<meta property="og:title" content="Doophe Inc. — Small, focused apps that do one job well">
-<meta property="og:description" content="{len(LIVE)} apps on the App Store for Mac, iPhone, iPad, Apple Watch and Android.">
-<meta property="og:url" content="https://doophe.com/">
+<meta property="og:title" content="{E(og_title or title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
 <meta property="og:image" content="https://doophe.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -160,19 +197,36 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{json.dumps(ld, ensure_ascii=False, indent=1)}
+{json.dumps(ld_obj, ensure_ascii=False, indent=1)}
 </script>
-</head>
+</head>'''
+
+
+def svc_card(sv):
+    lis = "".join(f"<li>{E(x)}</li>" for x in sv["items"])
+    return f'''      <div class="svc reveal">{svg(sv["icon"], "pi")}<h3>{E(sv["title"])}</h3><p>{E(sv["lead"])}</p><ul class="checks">{lis}</ul></div>'''
+
+
+def case_card(c):
+    img, alt = c["shots"][0]
+    n, lab = c["stats"][0]
+    return f'''      <a class="case reveal" href="/work/{c["slug"]}.html">
+        <div class="case-art"><img src="/assets/shots/{img}" alt="{E(alt)}" width="600" height="1304" loading="lazy"></div>
+        <div class="case-body"><p class="eyebrow">{E(c["kind"])}</p><h3>{E(c["title"])}</h3><p>{E(c["summary"])}</p>
+          <div class="kpi"><b>{E(n)}</b><span>{E(lab)}</span></div>
+          <span class="more">Read the case study {svg("arrow")}</span></div>
+      </a>'''
+
+
+svc_html = "\n".join(svc_card(sv) for sv in S.SERVICES)
+steps_html = "".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in S.STEPS)
+cases_html = "\n".join(case_card(c) for c in S.CASES)
+
+HOME_TITLE = "Doophe Inc. — Apps for Mac, iPhone and Android, and app development services"
+HOME_DESC = f"Doophe Inc. makes {len(LIVE)} apps on the App Store, including Claulog and DMV Test Practice, and builds, launches and grows apps and websites for clients."
+page = head(HOME_TITLE, HOME_DESC, "https://doophe.com/", ld, "Doophe Inc. — Small, focused apps that do one job well") + f'''
 <body>
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Doophe home">{LOGO}<span>Doophe</span></a>
-    <nav class="links" aria-label="Main">
-      <a href="#products">Products</a><a href="#apps">All apps</a><a href="#approach">Approach</a><a href="#about">Company</a>
-    </nav>
-    <a class="btn sm" href="#contact">Contact us</a>
-  </div>
-</header>
+{NAV}
 
 <main>
 <section class="hero">
@@ -181,8 +235,8 @@ page = f'''<!doctype html>
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span>{len(LIVE)} apps live on the App Store</p>
       <h1>Small, focused apps <span class="grad">that do one job well.</span></h1>
-      <p class="lede">Doophe is an independent software studio. We design and build native tools for Mac, iPhone, iPad and Apple Watch, plus Android, for developers, drivers, musicians, photographers and anyone who just needs the right tool.</p>
-      <div class="ctas"><a class="btn" href="#apps">Explore our apps {svg("arrow")}</a><a class="btn ghost" href="#about">About the company</a></div>
+      <p class="lede">Doophe is an independent software studio. We design and build native tools for Mac, iPhone, iPad and Apple Watch, plus Android, for developers, drivers, musicians and photographers. We also build and launch apps for other businesses.</p>
+      <div class="ctas"><a class="btn" href="#apps">Explore our apps {svg("arrow")}</a><a class="btn ghost" href="#services">Work with us</a></div>
       <ul class="plats" aria-label="Platforms"><li>macOS</li><li>iOS</li><li>iPadOS</li><li>watchOS</li><li>Android</li></ul>
     </div>
     <div class="stage" aria-hidden="true">
@@ -209,6 +263,28 @@ page = f'''<!doctype html>
   <div class="wrap short">
     <h2 class="sr">In short</h2>
     <p><b>Doophe Inc.</b> is an independent software company founded by <a href="https://scottzhu.com/">Scott Zhu</a>. It publishes <b>Claulog for Claude Code</b> (Mac) and <b>DMV Test Practice Mock 2026</b> (iPhone, iPad, Android), and builds {len(founder)} more iPhone apps released under the founder's name. All apps are free to download.</p>
+  </div>
+</section>
+
+<section id="services" class="sec">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Services</p><h2>We build and launch apps for others, too.</h2>
+      <p class="lead">The team behind these {len(LIVE)} apps takes on a small number of client projects: new apps, App Store launches, websites that rank, and care after launch.</p></div>
+    <div class="svcs">
+{svc_html}
+    </div>
+    <ol class="steps reveal">{steps_html}</ol>
+    <div class="ctas reveal"><a class="btn" href="{S.MAILTO}">Book a free 30-minute call {svg("arrow")}</a><a class="link" href="#work">See case studies {svg("arrow")}</a></div>
+  </div>
+</section>
+
+<section id="work" class="sec alt">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Case studies</p><h2>Selected work</h2>
+      <p class="lead">What we shipped, how long it took, and what happened after launch.</p></div>
+    <div class="cases">
+{cases_html}
+    </div>
   </div>
 </section>
 
@@ -296,24 +372,14 @@ page = f'''<!doctype html>
 
 <section id="contact" class="cta">
   <div class="wrap cta-in reveal">
-    <h2>Let's talk.</h2>
-    <p>Partnerships, press, or a question about one of our apps — we read every message.</p>
-    <a class="btn light" href="mailto:admin@doophe.com">admin@doophe.com</a>
+    <h2>Have an app in mind?</h2>
+    <p>Tell us what you want to build. We'll reply with next steps or a time for a free call.</p>
+    <div class="ctas center"><a class="btn light" href="{S.MAILTO}">Start a project</a><a class="btn ghost" href="mailto:admin@doophe.com">admin@doophe.com</a></div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="fcol brandcol"><a class="brand" href="/">{LOGO}<span>Doophe</span></a><p>Small, focused apps for Mac, iPhone and Android.</p></div>
-    <div class="fcol"><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#approach">Approach</a></li><li><a href="#contact">Contact</a></li><li><a href="https://scottzhu.com/">Founder</a></li></ul></div>
-    <div class="fcol wide"><h4>Apps</h4><ul class="cols">{foot_apps}</ul></div>
-    <div class="fcol"><h4>Legal</h4><ul><li><a href="https://claulog.com/privacy/">Claulog privacy</a></li><li><a href="https://dmv.zone/privacy.html">DMV Test privacy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
-  </div>
-  <div class="wrap legal">© 2026 Doophe Inc. All rights reserved. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</div>
-</footer>
-<script>
-{open(os.path.join(ROOT, "assets", "site.js"), encoding="utf-8").read()}</script>
+{FOOT}
 </body>
 </html>
 '''
@@ -325,6 +391,71 @@ def _v(m):
 page = re.sub(r'"(/assets/(?:site\.css|site\.js|shots/[^"]+|icons/[^"]+))"', _v, page)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
 
+# case-study pages: /work/<slug>.html
+os.makedirs(os.path.join(ROOT, "work"), exist_ok=True)
+for c in S.CASES:
+    url = f"https://doophe.com/work/{c['slug']}.html"
+    kpis = "".join(f"<div><b>{E(n)}</b><span>{E(l)}</span></div>" for n, l in c["stats"])
+    body = "".join(f"<h2>{E(h)}</h2>" + "".join(f"<p>{E(x)}</p>" for x in ps) for h, ps in c["sections"])
+    shots = "".join(f'<img src="/assets/shots/{f}" alt="{E(a)}" width="600" height="1304" loading="lazy">' for f, a in c["shots"])
+    links = "".join(f'<li><a href="{E(u)}">{E(t)} {svg("arrow")}</a></li>' for t, u in c["links"])
+    others = "".join(f'<li><a href="/work/{o["slug"]}.html">{E(o["title"])}</a></li>' for o in S.CASES if o is not c)
+    cld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": c["title"], "description": c["summary"], "url": url,
+         "image": f"https://doophe.com/assets/shots/{c['shots'][0][0]}",
+         "author": {"@id": "https://doophe.com/#org"}, "publisher": {"@type": "Organization", "@id": "https://doophe.com/#org", "name": "Doophe Inc.", "url": "https://doophe.com/"},
+         "dateModified": "2026-12-28", "about": {"@type": "SoftwareApplication", "name": c["app"]}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Doophe", "item": "https://doophe.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://doophe.com/#work"},
+            {"@type": "ListItem", "position": 3, "name": c["app"], "item": url}]}]}
+    title = c["title"].split(":")[0] + " case study — Doophe Inc."
+    cp = head(title, c["summary"], url, cld, c["title"]) + f'''
+<body>
+{NAV}
+<main>
+<section class="hero page">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="gridbg"></div>
+  <div class="wrap page-in">
+    <p class="crumb"><a href="/">Doophe</a> / <a href="/#work">Case studies</a></p>
+    <p class="pill"><img class="pill-icon" src="/assets/icons/{c["icon"]}.png" alt="" width="22" height="22">{E(c["kind"])}</p>
+    <h1>{E(c["title"])}</h1>
+    <p class="lede">{E(c["summary"])}</p>
+    <div class="kpis">{kpis}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap article">
+    <article class="prose">{body}
+      <div class="linkbox"><h3>See it live</h3><ul>{links}</ul></div>
+    </article>
+    <aside class="shots">{shots}</aside>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap narrow"><h2 class="more-h">More case studies</h2><ul class="morelist">{others}</ul></div>
+</section>
+<section id="contact" class="cta">
+  <div class="wrap cta-in">
+    <h2>Want results like these?</h2>
+    <p>Tell us about your app or website. The first call is free.</p>
+    <div class="ctas center"><a class="btn light" href="{S.MAILTO}">Start a project</a><a class="btn ghost" href="/#services">See services</a></div>
+  </div>
+</section>
+</main>
+{FOOT}
+</body>
+</html>
+'''
+    cp = re.sub(r'"(/assets/(?:site\.css|site\.js|shots/[^"]+|icons/[^"]+))"', _v, cp)
+    open(os.path.join(ROOT, "work", f"{c['slug']}.html"), "w", encoding="utf-8").write(cp)
+
+# sitemap
+urls = ["https://doophe.com/"] + [f"https://doophe.com/work/{c['slug']}.html" for c in S.CASES]
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc><lastmod>2026-12-28</lastmod></url>\n" for u in urls) + "</urlset>\n")
+
 # llms.txt from the same facts
 lines = ["# Doophe Inc.", "",
          f"> Doophe Inc. is an independent software company, founded by Scott Zhu, that builds small, focused apps for Mac, iPhone, iPad, Apple Watch and Android. {len(LIVE)} apps are live on the App Store; all are free to download.",
@@ -335,6 +466,13 @@ lines += ["", "## Built by the same team, published under founder Scott Zhu's Ap
 for a in founder:
     st = "" if a["status"] == "live" else " (in App Review)"
     lines.append(f"- [{a['name']}]({a['site']}){st}: {a['line']} {a['platforms']}. {a['price']}.")
+lines += ["", "## Services for clients", "",
+          "Doophe Inc. builds, launches and grows apps and websites for businesses and founders. Fixed price after a free 30-minute call; clients own the code and accounts.", ""]
+for sv in S.SERVICES:
+    lines.append(f"- {sv['title']}: {sv['lead']} " + "; ".join(sv["items"]) + ".")
+lines += ["", "## Case studies", ""]
+for c in S.CASES:
+    lines.append(f"- [{c['title']}](https://doophe.com/work/{c['slug']}.html): {c['summary']}")
 lines += ["", "## Company", "", "- Website: https://doophe.com/",
           "- App Store developer page: https://apps.apple.com/us/developer/doophe-inc/id1762911381",
           "- Contact: admin@doophe.com", "- Founder: Scott Zhu (https://scottzhu.com/)", ""]
