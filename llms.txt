@@ -1,11 +1,27 @@
 # Doophe Inc.
 
-> Doophe Inc. is a small independent software company, founded by Scott Zhu, that makes focused apps for Mac, iPhone and Android. Both of its apps are free to download.
+> Doophe Inc. is an independent software company, founded by Scott Zhu, that builds small, focused apps for Mac, iPhone, iPad, Apple Watch and Android. 13 apps are live on the App Store; all are free to download.
 
-## Apps
+## Published by Doophe Inc.
 
-- [Claulog for Claude Code](https://claulog.com/): free macOS 13+ app that reads your local ~/.claude/projects folder and shows Claude Code sessions as searchable conversations, with an estimated cost per session from token usage. No account. [Mac App Store](https://apps.apple.com/app/id6762034265)
-- [DMV Test Practice Mock 2026](https://dmv.zone/): DMV written (permit) test practice for all 50 U.S. states, car and motorcycle, in English, Spanish and Chinese; random, full-bank and timed mock-test modes. Free with ads; optional Premium subscription. Rated 4.8 by 371 App Store users. [App Store](https://apps.apple.com/app/id6636514993) · [Google Play](https://play.google.com/store/apps/details?id=com.doophe.dmv_test_practice)
+- [Claulog for Claude Code](https://claulog.com/): A native Mac viewer for your Claude Code history: every session searchable, with an estimated cost per session. Mac (macOS 13+). Free. [App Store](https://apps.apple.com/app/id6762034265)
+- [DMV Test Practice Mock 2026](https://dmv.zone/): DMV written-test practice for all 50 states, car and motorcycle, in English, Spanish and Chinese. iPhone, iPad, Android. Free + Premium. [App Store](https://apps.apple.com/app/id6636514993)
+
+## Built by the same team, published under founder Scott Zhu's App Store account
+
+- [Tacto: Metronome & Tuner](https://scottzhu.com/tacto-site/): Metronome with a haptic (vibrating) beat on iPhone and Apple Watch, plus a chromatic tuner. iPhone (iOS 26+), Apple Watch (watchOS 26+). Free + Pro $4.99.
+- [Cadenza: Ear Training](https://scottzhu.com/cadenza-site/): Ear training for intervals, chords and scales, with sing-back and a live pitch meter. iPhone (iOS 26+). Free + Pro $4.99.
+- [Sinescope: Spectrum Analyzer](https://scottzhu.com/sinescope-site/): Real-time spectrum analyzer (FFT), 1/3-octave RTA and tone generator, 20 Hz to 20 kHz. iPhone (iOS 26+). Free + Pro $4.99.
+- [Earshot: Decibel & Noise Meter](https://scottzhu.com/earshot-site/): Decibel meter with A, C and Z weighting and a NIOSH or OSHA daily noise dose; readings are approximate. iPhone (iOS 26+). Free + Pro $4.99.
+- [Luxmark: Light Meter](https://scottzhu.com/luxmark-site/): Reflected and spot light meter for film and manual cameras, with reciprocity failure correction and ND filters. iPhone (iOS 26+). Free + Pro $3.99.
+- [Collodion: Tintype Camera](https://scottzhu.com/collodion-site/): Wet-plate (tintype) camera with a blue-sensitive response like an 1850s collodion plate. iPhone (iOS 17+). $2.99.
+- [Trueangle: Protractor & Level](https://scottzhu.com/trueangle-site/): Protractor, inclinometer and bubble level reading angles to 0.1 degree, slope percent and roof pitch. iPhone (iOS 26+). Free + Pro $3.99.
+- [Gaussmark: Metal Detector](https://scottzhu.com/gaussmark-site/): Magnetometer metal detector for iron, steel and magnets (e.g. drywall screws in studs); cannot detect gold, silver or depth. iPhone (iOS 26+). Free + Pro $3.99.
+- [Scrimp: Budget Meal Planner](https://scottzhu.com/scrimp-site/): Plans seven cheap dinners for a weekly food budget and writes the grocery list by aisle. iPhone (iOS 26+). Free + Pro $4.99.
+- [Buzzerline: Basketball Score](https://scottzhu.com/buzzerline-site/): Basketball scoreboard with game clock, fouls, bonus, timeouts, possession and a horn. iPhone and iPad (iOS 26+). Free + Pro $2.99.
+- [Parcall: Shot Timer](https://scottzhu.com/parcall-site/): Shot timer and par timer for dry fire and range practice: random start beep, splits and total. iPhone and iPad (iOS 26+). Free + Pro $2.99.
+- [Clockfall: Chess Clock](https://scottzhu.com/clockfall-site/) (in App Review): Chess clock with 15 time controls, Fischer increment, Bronstein and simple delay, plus a board game timer. iPhone and iPad (iOS 26+). Free + Pro $2.99.
+- [Ditline: Morse Code](https://scottzhu.com/ditline-site/) (in App Review): Learn Morse code with the Koch method, send with a straight key or paddles, and decode Morse from the mic. iPhone and iPad (iOS 26+). Free + Pro $2.99.
 
 ## Company
 
