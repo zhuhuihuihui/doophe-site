@@ -1,6 +1,6 @@
 # Doophe Inc.
 
-> Doophe Inc. is an independent software company, founded by Scott Zhu, that builds small, focused apps for Mac, iPhone, iPad, Apple Watch and Android. 13 apps are live on the App Store; all are free to download.
+> Doophe Inc. is an independent software company, founded by Scott Zhu, that builds small, focused apps for Mac, iPhone, iPad, Apple Watch and Android. 16 apps are live on the App Store; all are free to download.
 
 ## Published by Doophe Inc.
 
@@ -21,7 +21,9 @@
 - [Buzzerline: Basketball Score](https://scottzhu.com/buzzerline-site/): Basketball scoreboard with game clock, fouls, bonus, timeouts, possession and a horn. iPhone and iPad (iOS 26+). Free + Pro $2.99.
 - [Parcall: Shot Timer](https://scottzhu.com/parcall-site/): Shot timer and par timer for dry fire and range practice: random start beep, splits and total. iPhone and iPad (iOS 26+). Free + Pro $2.99.
 - [Clockfall: Chess Clock](https://scottzhu.com/clockfall-site/) (in App Review): Chess clock with 15 time controls, Fischer increment, Bronstein and simple delay, plus a board game timer. iPhone and iPad (iOS 26+). Free + Pro $2.99.
-- [Ditline: Morse Code](https://scottzhu.com/ditline-site/) (in App Review): Learn Morse code with the Koch method, send with a straight key or paddles, and decode Morse from the mic. iPhone and iPad (iOS 26+). Free + Pro $2.99.
+- [Ditline: Morse Code](https://scottzhu.com/ditline-site/): Learn Morse code with the Koch method, send with a straight key or paddles, and decode Morse from the mic. iPhone and iPad (iOS 26+). Free + Pro $2.99.
+- [Spoilerless: Book Club](https://scottzhu.com/spoilerless-site/): Book club app where each member sees only the discussion up to the chapter they've finished; the spoiler gate is enforced on the server. iPhone and iPad (iOS 26+). Free + Pro $3.99.
+- [Find Bluetooth: device tracker](https://scottzhu.com/blefinder-site/): Finds lost Bluetooth earbuds, headphones, fitness bands, smartwatches and trackers with a live hot-or-cold signal-strength meter. iPhone and iPad (iOS 15.6+). Free + Pro $1.99.
 
 ## Services for clients
 
